@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="800" viewBox="0 0 1100 800" role="img" aria-labelledby="title desc">
+  <title id="title">Mock Interview Coach architecture</title>
+  <desc id="desc">Gradio sends input to InterviewManager, which invokes specialized agents using the OpenAI Agents SDK and Gemini. The evaluator can call Serper and the notifier can send to Telegram.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#61758b"/></marker>
+    <marker id="opt" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#168477"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#183047}
+      .title{font-size:30px;font-weight:700}.sub{font-size:15px;fill:#52677c}
+      .name{font-size:19px;font-weight:700}.detail{font-size:14px;fill:#40566b}
+      .label{font-size:13px;font-weight:700;letter-spacing:1.4px;fill:#52677c}
+      .line{fill:none;stroke:#61758b;stroke-width:2;marker-end:url(#arrow)}
+      .optional{fill:none;stroke:#168477;stroke-width:2;stroke-dasharray:6 5;marker-end:url(#opt)}
+    </style>
+  </defs>
+  <rect width="1100" height="800" rx="18" fill="#f4f7fa"/>
+  <text x="36" y="48" class="title">Mock Interview Coach</text>
+  <text x="36" y="74" class="sub">Agent architecture and external services</text>
+  <rect x="36" y="105" width="250" height="76" rx="12" fill="#fff" stroke="#a9bacb"/>
+  <text x="54" y="134" class="name">Gradio interface</text>
+  <text x="54" y="157" class="detail">Setup, chat, final report</text>
+  <path d="M286 143 H346" class="line"/>
+  <rect x="350" y="105" width="400" height="76" rx="12" fill="#173b56"/>
+  <text x="370" y="134" class="name" style="fill:white">InterviewManager</text>
+  <text x="370" y="157" class="detail" style="fill:#d2e6f2">Coordinates turns, records and report</text>
+  <path d="M750 143 H810" class="line"/>
+  <rect x="814" y="105" width="250" height="76" rx="12" fill="#fff" stroke="#a9bacb"/>
+  <text x="832" y="134" class="name">Session memory</text>
+  <text x="832" y="157" class="detail">SQLiteSession in process</text>
+  <rect x="36" y="231" width="1028" height="307" rx="15" fill="#e5eff7" stroke="#b0c6da"/>
+  <text x="55" y="260" class="label">SPECIALIZED AGENTS · OPENAI AGENTS SDK</text>
+  <path d="M550 181 V211 H135 V288" class="line"/>
+  <path d="M550 211 H343 V288" class="line"/>
+  <path d="M550 181 V288" class="line"/>
+  <path d="M550 211 H757 V288" class="line"/>
+  <path d="M550 211 H965 V288" class="line"/>
+  <g fill="#fff" stroke="#91abc2">
+    <rect x="53" y="292" width="164" height="106" rx="11"/>
+    <rect x="260" y="292" width="166" height="106" rx="11"/>
+    <rect x="467" y="292" width="166" height="106" rx="11"/>
+    <rect x="674" y="292" width="166" height="106" rx="11"/>
+    <rect x="881" y="292" width="166" height="106" rx="11"/>
+  </g>
+  <g class="name" text-anchor="middle">
+    <text x="135" y="323">Interviewer</text><text x="343" y="323">Guardrail</text>
+    <text x="550" y="323">Evaluator</text><text x="757" y="323">Report writer</text><text x="964" y="323">Notifier</text>
+  </g>
+  <g class="detail" text-anchor="middle">
+    <text x="135" y="349">Asks questions</text><text x="135" y="369">and follow-ups</text>
+    <text x="343" y="349">Checks answer</text><text x="343" y="369">is on topic</text>
+    <text x="550" y="349">Scores answers</text><text x="550" y="369">and gives examples</text>
+    <text x="757" y="349">Summarizes</text><text x="757" y="369">coaching feedback</text>
+    <text x="964" y="349">Sends summary</text><text x="964" y="369">when configured</text>
+  </g>
+  <g fill="none" stroke="#61758b" stroke-width="2">
+    <path d="M135 398 V438 H964 V398"/><path d="M343 398 V438"/><path d="M550 398 V438"/><path d="M757 398 V438"/>
+  </g>
+  <path d="M550 438 V562" class="line"/>
+  <text x="565" y="497" class="detail">Model requests</text>
+  <rect x="379" y="566" width="342" height="82" rx="12" fill="#173b56"/>
+  <text x="550" y="598" text-anchor="middle" class="name" style="fill:white">Google Gemini</text>
+  <text x="550" y="622" text-anchor="middle" class="detail" style="fill:#d2e6f2">OpenAI compatible API via Python client</text>
+  <path d="M520 398 V416 H445 V670 H230 V687" class="optional"/>
+  <path d="M1000 398 V664 H923 V687" class="optional"/>
+  <rect x="53" y="690" width="300" height="75" rx="11" fill="#e1f4ef" stroke="#61a99a"/>
+  <text x="71" y="720" class="name">Serper Search</text>
+  <text x="71" y="743" class="detail">Optional verbatim web check</text>
+  <rect x="762" y="690" width="285" height="75" rx="11" fill="#e1f4ef" stroke="#61a99a"/>
+  <text x="780" y="720" class="name">Telegram Bot API</text>
+  <text x="780" y="743" class="detail">Optional owner notification</text>
+  <text x="379" y="720" class="detail" style="fill:#168477">Dashed arrows</text>
+  <text x="379" y="741" class="detail">Optional tool calls</text>
+</svg>

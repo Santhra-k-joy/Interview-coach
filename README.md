@@ -23,17 +23,35 @@ The report includes an example answer and correctness score for every question. 
 are linked to exact quotes from submitted answers and measurable answer-quality criteria.
 Behavioral examples are illustrative and technical answers explain the relevant concepts.
 
-## Gemini quotas
+## Architecture
 
-All agent requests, including tool follow-ups, use a persistent SQLite request ledger.
-The two approved Flash-Lite models each have a conservative local ceiling of 12 requests
-per minute and 450 per Pacific-time day. The client waits and switches between the models
-when capacity is low. Provider quota errors trigger a cooldown and daily exhaustion is
-shown as a friendly message. A busy request can be retried without losing the interview.
+The app uses a Gradio interface, a Python interview coordinator, and specialized agents powered by Google Gemini.
 
-The ledger is local to this deployment. Use `GEMINI_QUOTA_DB` to set its path. Other apps
-using the same Google project will also consume its provider quota, so separate hosted
-apps need a shared quota service for coordinated budgeting.
+![Mock Interview Coach agent architecture](architecture.svg)
+
+```text
+Browser → Gradio (app.py) → InterviewManager
+                              ├─ Interviewer → next question
+                              ├─ Guardrail → on-topic check
+                              ├─ Evaluator → answer scores and example answer
+                              ├─ Report writer → final coaching report
+                              └─ Telegram notifier → owner chat (when configured)
+```
+
+`interview_manager.py` coordinates the interview and keeps the conversation history. Agents call Gemini through the OpenAI compatible endpoint configured in `llm.py`. The evaluator can use Serper to check a distinctive sentence for a web match when configured. Pydantic models in `models.py` define the structured responses and report data.
+
+## Technologies and tools
+
+- **Python 3.12** runs the application and agent orchestration.
+- **Gradio** provides the browser interface and session state.
+- **OpenAI Agents SDK** manages agents, tool calls, and conversation memory.
+- **Google Gemini** generates questions, evaluations, and coaching reports through the OpenAI Python client.
+- **Pydantic** validates structured agent outputs.
+- **HTTPX and Requests** handle HTTP calls to external services.
+- **python-dotenv** loads local environment variables.
+- **Serper** optionally checks for matching text on the web.
+- **Telegram Bot API** optionally sends a report summary to the owner's configured chat.
+- **Render and GitHub** provide hosting and source control for the deployed app.
 
 ## Run locally
 
@@ -76,4 +94,4 @@ The repository includes `render.yaml` and `.python-version` for a free Python we
 3. During the first Blueprint setup, enter `GOOGLE_API_KEY`, `TELEGRAM_BOT_TOKEN`, and `TELEGRAM_CHAT_ID` as secret environment variables. The Telegram pair sends a completed interview summary to the configured owner's chat. Set `SERPER_API_KEY` in the service's Environment settings only if verbatim web checking is wanted.
 4. Open the public service URL after the deploy succeeds. Complete a three-question interview, check that the report appears, and confirm that the configured Telegram chat receives one summary. Check the Render logs if a request fails.
 
-Render's free service sleeps after inactivity and can restart at any time. An interrupted interview must be restarted. Its local SQLite quota ledger also resets on restart, so the actual Gemini project quotas remain the final limit; check those limits in Google AI Studio before sharing the link widely. The service may take about a minute to wake after sleeping.
+Render's free service sleeps after inactivity and can restart at any time. An interrupted interview must be restarted. The service may take about a minute to wake after sleeping.
